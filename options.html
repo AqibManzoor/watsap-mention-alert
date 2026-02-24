@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>WhatsApp Mention Settings</title>
+  <style>
+    body { 
+      padding: 20px; 
+      font-family: Arial, sans-serif; 
+      min-width: 300px;
+    }
+    input { 
+      padding: 8px; 
+      margin: 8px 0; 
+      width: 200px; 
+      border: 1px solid #ccc; 
+      border-radius: 4px; 
+    }
+    button { 
+      padding: 8px 16px; 
+      margin: 4px; 
+      background: #4CAF50; 
+      color: white; 
+      border: none; 
+      border-radius: 4px; 
+      cursor: pointer; 
+    }
+    button:hover { 
+      background: #45a049; 
+    }
+    #test { 
+      background: #008CBA; 
+    }
+    #stopSound { 
+      background: #dc3545; 
+    }
+    #stopSound:hover { 
+      background: #c82333; 
+    }
+    #clearHistory { 
+      background: #ffc107; 
+      color: #000;
+    }
+    #clearHistory:hover { 
+      background: #e0a800; 
+    }
+    #status { 
+      margin: 10px 0; 
+      font-weight: bold; 
+    }
+  </style>
+</head>
+<body>
+  <h3>WhatsApp Mention Notifier Settings</h3>
+  <p>Enter your name as it appears in WhatsApp mentions:</p>
+  <input type="text" id="name" placeholder="e.g. Aqib">
+  <br>
+  <button id="save">Save Settings</button>
+  <button id="test">Test Notification</button>
+  <button id="testAudio">Test Audio Only</button>
+  <button id="stopSound">Stop Current Sound</button>
+  <button id="clearHistory">Clear Stopped Mentions History</button>
+  <p id="status"></p>
+  <p id="historyStatus" style="font-size: 12px; color: #666;"></p>
+  
+  <hr>
+  <h4>Name Variations Detected:</h4>
+  <ul>
+    <li><strong>Base name:</strong> [Your Name] (e.g., "Aqib")</li>
+    <li><strong>With prefix:</strong> Ch [Your Name] (e.g., "Ch Aqib")</li>
+    <li><strong>With @ symbol:</strong> @[Your Name] (e.g., "@Aqib", "@Ch Aqib")</li>
+    <li><strong>All case variations:</strong> lowercase, UPPERCASE, Original Case</li>
+  </ul>
+  
+  <h4>Stopped Mentions Feature:</h4>
+  <ul>
+    <li>When you click "Stop Alert Sound", that specific mention will never alert again</li>
+    <li>This prevents repeated alerts for the same message</li>
+    <li>Stopped mentions are saved even if you close your browser</li>
+    <li>Use "Clear Stopped Mentions History" to reset and get alerts for all mentions again</li>
+  </ul>
+  
+  <h4>Instructions:</h4>
+  <ul>
+    <li>Enter your base name (the extension will automatically detect variations)</li>
+    <li>The extension will monitor WhatsApp Web for mentions and title attributes</li>
+    <li>You'll hear a looping sound and see a notification when mentioned</li>
+    <li>Use the "Stop Current Sound" button to stop any playing alerts</li>
+    <li>Make sure to enable notifications for this extension in your browser</li>
+  </ul>
+  
+  <script src="options.js"></script>
+</body>
+</html>

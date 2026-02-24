@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Mention Notifier",
+  "version": "1.3",
+  "description": "Play a custom ringtone and show a notification when you're mentioned in WhatsApp Web. Smart one-time alerts - stopped mentions never alert again.",
+  "permissions": ["storage", "notifications", "scripting"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_title": "Mention Notifier",
+    "default_popup": "options.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["ringtone.mp3", "debug.html"],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ]
+}

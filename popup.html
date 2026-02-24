@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WhatsApp Mention Alert</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 20px; 
+      min-width: 280px;
+      text-align: center;
+      background: #f8f9fa;
+      border: 2px solid #25D366;
+    }
+    .alert-icon {
+      font-size: 32px;
+      margin-bottom: 15px;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    #message { 
+      margin-bottom: 20px; 
+      font-weight: bold;
+      color: #25D366;
+      font-size: 16px;
+    }
+    #stopBtn { 
+      padding: 12px 24px; 
+      background: #dc3545; 
+      color: white; 
+      border: none; 
+      border-radius: 8px;
+      cursor: pointer; 
+      font-size: 16px;
+      font-weight: bold;
+      min-width: 200px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    #stopBtn:hover {
+      background: #c82333;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+    #stopBtn:active {
+      transform: translateY(0);
+    }
+    .sound-indicator {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="alert-icon">🔔</div>
+  <div id="message">You've been mentioned in WhatsApp!</div>
+  <div class="sound-indicator">Sound is playing...</div>
+  <button id="stopBtn">STOP ALERT SOUND</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

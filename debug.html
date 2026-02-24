@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Mention Alert - Debug Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .status {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .status-value {
+            color: #28a745;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .status-value.error {
+            color: #dc3545;
+        }
+        
+        .status-value.warning {
+            color: #ffc107;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #667eea;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .console {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .console-line {
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+        
+        .console-line.success {
+            color: #4ec9b0;
+        }
+        
+        .console-line.error {
+            color: #f48771;
+        }
+        
+        .console-line.warning {
+            color: #dcdcaa;
+        }
+        
+        .console-line.info {
+            color: #9cdcfe;
+        }
+        
+        .timestamp {
+            color: #858585;
+            margin-right: 10px;
+        }
+        
+        .alert-box {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .alert-info {
+            background: #cfe2ff;
+            color: #084298;
+            border-left: 4px solid #0d6efd;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #664d03;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .icon {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 WhatsApp Mention Alert</h1>
+        <p class="subtitle">Debug & Testing Panel</p>
+        
+        <div class="alert-box alert-info">
+            <span class="icon">ℹ️</span>
+            <div>
+                <strong>Instructions:</strong> Open WhatsApp Web in another tab, then use these controls to test the extension.
+            </div>
+        </div>
+        
+        <div class="status">
+            <div class="status-item">
+                <span class="status-label">Extension Status:</span>
+                <span class="status-value" id="extensionStatus">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">WhatsApp Web:</span>
+                <span class="status-value" id="whatsappStatus">Not Detected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Configured Name:</span>
+                <span class="status-value" id="configuredName">Loading...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Stopped Mentions:</span>
+                <span class="status-value" id="stoppedCount">0</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🧪 Test Functions</div>
+            <div class="button-grid">
+                <button class="btn btn-success" onclick="testAudio()">
+                    🔊 Test Audio
+                </button>
+                <button class="btn btn-primary" onclick="checkStatus()">
+                    🔍 Check Status
+                </button>
+                <button class="btn btn-info" onclick="testPopup()">
+                    🪟 Test Popup
+                </button>
+                <button class="btn btn-warning" onclick="checkSelectors()">
+                    🎯 Check Selectors
+                </button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">⚙️ Management</div>
+            <div class="button-grid">
+                <button class="btn btn-primary" onclick="openOptions()">
+                    ⚙️ Open Options
+                </button>
+                <button class="btn btn-info" onclick="openWhatsApp()">
+                    💬 Open WhatsApp
+                </button>
+                <button class="btn btn-danger" onclick="clearHistory()">
+                    🗑️ Clear History
+                </button>
+                <button class="btn btn-warning" onclick="reloadExtension()">
+                    🔄 Reload Guide
+                </button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">📝 Console Output</div>
+            <div class="console" id="console">
+                <div class="console-line info">
+                    <span class="timestamp">[Ready]</span>
+                    Debug panel loaded. Click a button to start testing.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const line = document.createElement('div');
+            line.className = `console-line ${type}`;
+            
+            const timestamp = new Date().toLocaleTimeString();
+            line.innerHTML = `<span class="timestamp">[${timestamp}]</span>${message}`;
+            
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+        
+        function testAudio() {
+            log('🔊 Testing audio playback...', 'info');
+            
+            chrome.runtime.sendMessage({
+                type: 'testAudio'
+            }, (response) => {
+                if (chrome.runtime.lastError) {
+                    log('❌ Error: ' + chrome.runtime.lastError.message, 'error');
+                } else {
+                    log('✅ Audio test command sent', 'success');
+                }
+            });
+            
+            // Also try to play directly
+            try {
+                const audio = new Audio(chrome.runtime.getURL('ringtone.mp3'));
+                audio.volume = 0.3;
+                audio.play().then(() => {
+                    log('✅ Direct audio playback successful', 'success');
+                    setTimeout(() => audio.pause(), 1000);
+                }).catch(err => {
+                    log('⚠️ Direct audio playback failed: ' + err.message, 'warning');
+                });
+            } catch (err) {
+                log('❌ Cannot access audio file: ' + err.message, 'error');
+            }
+        }
+        
+        function checkStatus() {
+            log('🔍 Checking extension status...', 'info');
+            
+            // Check if extension is loaded
+            if (typeof chrome.storage !== 'undefined') {
+                log('✅ Chrome extension API available', 'success');
+                
+                // Get configured name
+                chrome.storage.sync.get('mentionName', (data) => {
+                    if (data.mentionName) {
+                        log(`✅ Configured name: ${data.mentionName}`, 'success');
+                        document.getElementById('configuredName').textContent = data.mentionName;
+                        document.getElementById('configuredName').className = 'status-value';
+                    } else {
+                        log('⚠️ No name configured! Please set your name in options.', 'warning');
+                        document.getElementById('configuredName').textContent = 'Not Set';
+                        document.getElementById('configuredName').className = 'status-value error';
+                    }
+                });
+                
+                // Get stopped mentions count
+                chrome.storage.local.get('stoppedMentions', (data) => {
+                    const count = data.stoppedMentions ? data.stoppedMentions.length : 0;
+                    log(`📊 Stopped mentions in history: ${count}`, 'info');
+                    document.getElementById('stoppedCount').textContent = count;
+                });
+                
+                document.getElementById('extensionStatus').textContent = 'Active';
+                document.getElementById('extensionStatus').className = 'status-value';
+            } else {
+                log('❌ Extension API not available', 'error');
+                document.getElementById('extensionStatus').textContent = 'Not Loaded';
+                document.getElementById('extensionStatus').className = 'status-value error';
+            }
+            
+            // Check for WhatsApp Web tab
+            chrome.tabs.query({url: "https://web.whatsapp.com/*"}, (tabs) => {
+                if (tabs.length > 0) {
+                    log(`✅ Found ${tabs.length} WhatsApp Web tab(s)`, 'success');
+                    document.getElementById('whatsappStatus').textContent = 'Active';
+                    document.getElementById('whatsappStatus').className = 'status-value';
+                } else {
+                    log('⚠️ No WhatsApp Web tab found', 'warning');
+                    document.getElementById('whatsappStatus').textContent = 'Not Found';
+                    document.getElementById('whatsappStatus').className = 'status-value warning';
+                }
+            });
+        }
+        
+        function testPopup() {
+            log('🪟 Testing popup creation...', 'info');
+            
+            chrome.windows.create({
+                url: chrome.runtime.getURL('popup.html'),
+                type: 'popup',
+                width: 320,
+                height: 180,
+                focused: true
+            }, (window) => {
+                if (chrome.runtime.lastError) {
+                    log('❌ Popup creation failed: ' + chrome.runtime.lastError.message, 'error');
+                } else {
+                    log('✅ Popup created successfully', 'success');
+                }
+            });
+        }
+        
+        function checkSelectors() {
+            log('🎯 Checking WhatsApp selectors...', 'info');
+            
+            chrome.tabs.query({url: "https://web.whatsapp.com/*", active: true}, (tabs) => {
+                if (tabs.length === 0) {
+                    log('⚠️ No active WhatsApp Web tab found', 'warning');
+                    return;
+                }
+                
+                chrome.scripting.executeScript({
+                    target: {tabId: tabs[0].id},
+                    func: () => {
+                        const selectors = [
+                            '#pane-side [role="row"]',
+                            '#pane-side .x10l6tqk.xh8yej3.x1g42fcv',
+                            '#pane-side ._ak8k span[dir="ltr"]'
+                        ];
+                        
+                        const results = {};
+                        selectors.forEach(selector => {
+                            const elements = document.querySelectorAll(selector);
+                            results[selector] = elements.length;
+                        });
+                        
+                        return results;
+                    }
+                }, (results) => {
+                    if (chrome.runtime.lastError) {
+                        log('❌ Could not execute script: ' + chrome.runtime.lastError.message, 'error');
+                        return;
+                    }
+                    
+                    if (results && results[0] && results[0].result) {
+                        const selectorResults = results[0].result;
+                        log('📊 Selector Results:', 'info');
+                        Object.entries(selectorResults).forEach(([selector, count]) => {
+                            const status = count > 0 ? '✅' : '❌';
+                            log(`  ${status} ${selector}: ${count} elements`, count > 0 ? 'success' : 'warning');
+                        });
+                    }
+                });
+            });
+        }
+        
+        function openOptions() {
+            log('⚙️ Opening options page...', 'info');
+            chrome.runtime.openOptionsPage();
+        }
+        
+        function openWhatsApp() {
+            log('💬 Opening WhatsApp Web...', 'info');
+            chrome.tabs.create({url: 'https://web.whatsapp.com/'});
+        }
+        
+        function clearHistory() {
+            if (confirm('Are you sure you want to clear all stopped mentions history?')) {
+                log('🗑️ Clearing stopped mentions history...', 'info');
+                
+                chrome.storage.local.set({stoppedMentions: []}, () => {
+                    log('✅ History cleared successfully', 'success');
+                    document.getElementById('stoppedCount').textContent = '0';
+                    
+                    // Notify content script
+                    chrome.tabs.query({url: "https://web.whatsapp.com/*"}, (tabs) => {
+                        tabs.forEach(tab => {
+                            chrome.tabs.sendMessage(tab.id, {type: 'clearStoppedMentions'});
+                        });
+                    });
+                });
+            }
+        }
+        
+        function reloadExtension() {
+            log('🔄 To reload extension:', 'info');
+            log('  1. Go to chrome://extensions/', 'info');
+            log('  2. Find "WhatsApp Mention Notifier"', 'info');
+            log('  3. Click the reload button (↻)', 'info');
+            alert('Please reload the extension manually:\n1. Go to chrome://extensions/\n2. Find "WhatsApp Mention Notifier"\n3. Click the reload button');
+        }
+        
+        // Auto-check status on load
+        setTimeout(() => {
+            log('🚀 Running initial status check...', 'info');
+            checkStatus();
+        }, 500);
+    </script>
+</body>
+</html>
